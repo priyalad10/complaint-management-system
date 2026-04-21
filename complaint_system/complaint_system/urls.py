@@ -1,0 +1,34 @@
+"""
+URL configuration for complaint_system project.
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/5.2/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+from django.contrib import admin
+from django.urls import path
+from complaints import views 
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', views.login_view, name='home'),         
+    path('register/', views.register_view, name='register'),
+    path('login/', views.login_view, name='login'),
+    path('logout/', views.logout_view, name='logout'),
+    path('dashboard/', views.dashboard_view, name='dashboard'),
+    path('create-complaint/', views.create_complaint_view, name='create_complaint'),
+    path('my-complaints/', views.my_complaints_view, name='my_complaints'),
+    path('all-complaints/', views.all_complaints_view, name='all_complaints'),
+    path('complaint/<int:complaint_id>/', views.complaint_detail_view, name='complaint_detail'),
+    path('complaint/<int:complaint_id>/update-status/', views.update_status_view, name='update_status'),
+    path('complaint/<int:complaint_id>/delete/', views.delete_complaint_view, name='delete_complaint'),
+]
